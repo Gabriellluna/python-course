@@ -1,15 +1,38 @@
-tracks = ['breath', 'on the run', 'time', 'the great gig in the sky', 'money',
-'us and then', 'any colour you like', 'brain damage', 'eclipse']
-lista = tracks[0:len(tracks)] #em lista temos como dizer qual faixa de dados queremos acessar
-lista_direta = tracks         #[inicial:final]
-print(lista)
-tracks.remove('breath')
-tracks.remove('on the run')
-print("Lista copiada dinamicamente: ",lista)
-print("Lista copiada diretamente(objeto muda, o outro muda também): ",lista_direta)
-i=0
-list = list(range(0,20,2)) #transforma range em lista. em lista usamos,
-print(list)                #(inicial, final-1, saltos)
-while i < len(list):
-    print(list[i])
-    i+=1
+numero = int(input("Insira um número: "))
+
+
+def fatorial(n):
+    fat = 1
+    while n > 0:
+        fat = fat * n
+        n -= 1
+    return fat
+print(fatorial(numero))
+
+# def fatorial(num):
+#     if num < 2:
+#         return 1
+#     return num * fatorial(num-1)
+#
+# print(fatorial(numero))
+
+# 5 * fatorial(num-1) = 5* 4 * 3 * 2 * 1
+# para funções recursivas temos que ter o caso base, senão vira loop
+
+def fibonacci(n):
+    if n == 1:
+        return 0
+    if n == 2:
+        return 1
+    lista = list(range(n))
+    lista[0] = 0
+    lista[1] = 1
+    for i in range (2, n):
+        menosDois = i-2
+        menosUm = i-1
+        lista[i] = lista[menosDois] + lista[menosUm]
+    return lista[n-1]
+
+print(fibonacci(20))
+
+
